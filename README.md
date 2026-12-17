@@ -17,3 +17,10 @@ python3 main.py
 
 It writes the line to `/output/entry.txt` when that directory exists,
 otherwise to a local `output/entry.txt` for testing.
+
+## Why it lands
+
+The setup is three words long, so the joke starts immediately. The
+specifics do the relatable work — a fourth opening, six timed minutes,
+one unchanged cheese — and the turn is saved for the very end, where a
+screen-time report would normally show a weekly average.

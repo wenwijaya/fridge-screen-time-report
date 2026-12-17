@@ -14,12 +14,22 @@ LINE = (
 )
 
 
+def pick_output_dir() -> str:
+    """Prefer the grader's /output; fall back locally if it is unwritable."""
+    if os.path.isdir("/output") and os.access("/output", os.W_OK):
+        return "/output"
+    return "output"
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 180, len(LINE)
-    out_dir = "/output" if os.path.isdir("/output") else "output"
+    line = " ".join(LINE.split())
+    if not 1 <= len(line) <= 180:
+        raise ValueError(f"entry must be 1-180 characters, got {len(line)}")
+    out_dir = pick_output_dir()
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
